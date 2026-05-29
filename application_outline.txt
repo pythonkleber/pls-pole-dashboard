@@ -1,0 +1,29 @@
+# PLS-POLE Dashboard: High-Level Outline
+
+The PLS-POLE Dashboard is a specialized structural engineering tool designed to manage, visualize, and analyze data exported from PLS-POLE (software used for designing utility poles).
+
+## Core Functions
+
+### 1. Data Ingestion & Parsing
+*   **XML Uploads**: Users can drag and drop .xml files exported from PLS-POLE into the dashboard.
+*   **Automated Parsing**: The system extracts complex engineering data, including tube properties, load cases, segment stresses, and base plate dimensions.
+*   **Persistent Storage**: Parsed data is stored in a local SQLite database (data/poles.db) for fast retrieval and history tracking.
+
+### 2. Engineering Analysis & Compliance
+*   **Compliance Engine**: Automatically evaluates poles against "SSP Plant" requirements (e.g., thickness limits, taper rates, and overlap lengths).
+*   **AI Insights**: Integrates with a local Ollama instance (using deepseek-r1:14b) to generate automated engineering reports, identifying concerns like high usage.
+
+### 3. Visualization Dashboard
+*   **Real-time Overview**: Dashboard displaying loaded poles, their design status (Constrained, Near-Limit, Nominal, Optimizable), and maximum usage percentages.
+*   **Interactive Diagrams**: Scalable Vector Graphics (SVG) technical layouts of the Base Plate, including anchor bolt patterns and shaft cross-sections.
+*   **Detailed Metrics**: Tables displaying detailed properties for steel tubes, segment stresses, and load case parameters.
+
+### 4. Database Management
+*   **DB Viewer**: A dedicated interface to inspect raw tables in the SQLite database, sort data, and perform cascading deletions.
+
+## Technical Stack
+*   **Frontend**: Next.js 15+ (App Router), React 19, Tailwind CSS.
+*   **Backend**: Next.js API Routes.
+*   **Database**: SQLite (via better-sqlite3).
+*   **Charts**: Recharts for usage visualization.
+*   **AI**: Local Ollama API integration.
